@@ -1,0 +1,16 @@
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+# Editor / tooling
+.vscode/
+.idea/
+*.log
+
+# Dependencies / caches
+node_modules/
+dist/
+coverage/

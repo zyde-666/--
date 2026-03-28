@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌱 植物图鉴</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="scripts/core.js"></script>
+  <script defer src="scripts/common.js"></script>
+  <script defer src="scripts/pages/home.js"></script>
+  <script defer src="scripts/pages/groups.js"></script>
+  <script defer src="scripts/pages/plants.js"></script>
+  <script defer src="scripts/pages/custom.js"></script>
+  <script defer src="scripts/pages/shop.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body data-theme="meadow" data-page="plants">
+  <div class="page-orb orb-a"></div>
+  <div class="page-orb orb-b"></div>
+
+  <div class="app-shell">
+    <header class="site-header glass-card">
+      <div class="brand-block">
+        <p class="eyebrow">独立页面</p>
+        <h1>🌱 植物图鉴</h1>
+        <p class="header-note">默认植物和自定义植物统一展示，方便查看使用情况和成长门槛。</p>
+      </div>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="index.html">班级主页</a>
+        <a class="nav-link" href="group-farm.html">小组农场</a>
+        <a class="nav-link active" href="plant-encyclopedia.html">植物图鉴</a>
+        <a class="nav-link" href="custom-cards.html">自定义卡</a>
+        <a class="nav-link" href="fruit-shop.html">果实商店</a>
+      </nav>
+
+      <div class="shared-summary">
+        <article class="summary-chip">
+          <div class="summary-head">
+            <span class="summary-emoji" aria-hidden="true">👥</span>
+            <span class="summary-label">学生总数</span>
+          </div>
+          <strong id="sharedStudentCount">0</strong>
+        </article>
+        <article class="summary-chip">
+          <div class="summary-head">
+            <span class="summary-emoji" aria-hidden="true">⭐</span>
+            <span class="summary-label">累计积分</span>
+          </div>
+          <strong id="sharedTotalPoints">0</strong>
+        </article>
+        <article class="summary-chip">
+          <div class="summary-head">
+            <span class="summary-emoji" aria-hidden="true">🍓</span>
+            <span class="summary-label">果实合计</span>
+          </div>
+          <strong id="sharedFruitBalance">0</strong>
+        </article>
+      </div>
+    </header>
+
+    <main class="page-layout">
+      <section class="page-hero single-hero glass-card">
+        <div class="hero-copy">
+          <p class="eyebrow">图鉴总览</p>
+          <h2>把植物的名字、颜色、使用人数和成熟状态集中管理</h2>
+          <p class="hero-text">默认植物和自定义植物都在这里展示，后续继续扩展也不会把首页挤得太满。</p>
+        </div>
+
+        <div class="hero-summary compact-summary">
+          <article class="summary-card">
+            <span>植物种类</span>
+            <strong id="plantTypeCount">0 种</strong>
+          </article>
+          <article class="summary-card">
+            <span>当前在用</span>
+            <strong id="plantInUseCount">0 种在用</strong>
+          </article>
+          <article class="summary-card">
+            <span>可采摘植物</span>
+            <strong id="plantReadyCount">0 株可采摘</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="primary-column">
+          <section class="board-section glass-card">
+            <div class="section-heading">
+              <div>
+                <h2>植物卡片</h2>
+                <p>每张卡片会展示被多少学生使用、被多少小组绑定，以及目前可采摘数量。</p>
+              </div>
+              <a class="text-link" href="custom-cards.html">去新增植物卡</a>
+            </div>
+            <div class="plant-gallery" id="plantGallery"></div>
+          </section>
+        </div>
+
+        <aside class="side-column">
+          <section class="panel glass-card">
+            <div class="section-heading compact">
+              <h2>植物使用榜</h2>
+              <span class="muted">学生 + 小组合计</span>
+            </div>
+            <ol class="leaderboard-list" id="plantUsageList"></ol>
+          </section>
+
+          <section class="panel glass-card">
+            <div class="section-heading compact">
+              <h2>图鉴摘要</h2>
+              <span class="muted">默认 / 自定义</span>
+            </div>
+            <div class="info-stack" id="plantSnapshotList"></div>
+          </section>
+
+          <section class="panel glass-card">
+            <div class="section-heading compact">
+              <h2>成长门槛</h2>
+              <span class="muted">全局共用</span>
+            </div>
+            <div class="growth-rule-summary" id="plantThresholdSummary"></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+  </div>
+  <div
+    aria-hidden="true"
+    style="position:fixed;right:16px;bottom:16px;z-index:90;pointer-events:none;max-width:min(320px,calc(100vw - 32px));padding:8px 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(15,23,42,.58);color:rgba(255,255,255,.78);font-size:12px;line-height:1.4;letter-spacing:.04em;text-align:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 22px rgba(15,23,42,.14);"
+  >
+    Made by eder, under the MIT open-source license.
+  </div>
+</body>
+</html>

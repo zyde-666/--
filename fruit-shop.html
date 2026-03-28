@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍓 果实商店</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="scripts/core.js"></script>
+  <script defer src="scripts/common.js"></script>
+  <script defer src="scripts/pages/home.js"></script>
+  <script defer src="scripts/pages/groups.js"></script>
+  <script defer src="scripts/pages/plants.js"></script>
+  <script defer src="scripts/pages/custom.js"></script>
+  <script defer src="scripts/pages/shop.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body data-theme="meadow" data-page="shop">
+  <div class="page-orb orb-a"></div>
+  <div class="page-orb orb-b"></div>
+
+  <div class="app-shell">
+    <header class="site-header glass-card">
+      <div class="brand-block">
+        <p class="eyebrow">独立页面</p>
+        <h1>🍓 果实商店</h1>
+        <p class="header-note">成熟植物采摘到的果实会进入这里，支持直接兑换并记录历史。</p>
+      </div>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="index.html">班级主页</a>
+        <a class="nav-link" href="group-farm.html">小组农场</a>
+        <a class="nav-link" href="plant-encyclopedia.html">植物图鉴</a>
+        <a class="nav-link" href="custom-cards.html">自定义卡</a>
+        <a class="nav-link active" href="fruit-shop.html">果实商店</a>
+      </nav>
+
+      <div class="shared-summary">
+        <article class="summary-chip">
+          <div class="summary-head">
+            <span class="summary-emoji" aria-hidden="true">👥</span>
+            <span class="summary-label">学生总数</span>
+          </div>
+          <strong id="sharedStudentCount">0</strong>
+        </article>
+        <article class="summary-chip">
+          <div class="summary-head">
+            <span class="summary-emoji" aria-hidden="true">⭐</span>
+            <span class="summary-label">累计积分</span>
+          </div>
+          <strong id="sharedTotalPoints">0</strong>
+        </article>
+        <article class="summary-chip">
+          <div class="summary-head">
+            <span class="summary-emoji" aria-hidden="true">🍓</span>
+            <span class="summary-label">果实合计</span>
+          </div>
+          <strong id="sharedFruitBalance">0</strong>
+        </article>
+      </div>
+    </header>
+
+    <main class="page-layout">
+      <section class="page-hero single-hero glass-card">
+        <div class="hero-copy">
+          <p class="eyebrow">商店页</p>
+          <h2>每个小组单独结算果实，再兑换各自奖励</h2>
+          <p class="hero-text">先选择要结算的小组，采摘和兑换都会只影响这个组自己的果实数字，不再全班共用一份余额。</p>
+        </div>
+
+        <div class="hero-summary compact-summary">
+          <article class="summary-card">
+            <span>当前小组可用果实</span>
+            <strong id="shopBalanceValue">0</strong>
+          </article>
+          <article class="summary-card">
+            <span>当前小组累计采摘</span>
+            <strong id="totalHarvested">0</strong>
+          </article>
+          <article class="summary-card">
+            <span>当前小组累计兑换</span>
+            <strong id="shopSpentValue">0</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="board-section glass-card">
+        <div class="section-heading compact">
+          <div>
+            <h2>结算小组</h2>
+            <p>切换后，下面的果实余额、兑换记录和可兑换状态都会按这个小组单独显示。</p>
+          </div>
+          <span class="muted" id="shopCurrentGroupLabel">当前：未选择</span>
+        </div>
+        <div class="group-switcher" id="shopGroupPicker"></div>
+      </section>
+
+      <section class="quick-stat-strip">
+        <article class="stat-ribbon glass-card">
+          <span>当前小组可兑换奖励</span>
+          <strong id="shopAvailableCount">0 个可兑</strong>
+        </article>
+        <article class="stat-ribbon glass-card">
+          <span>当前小组下一目标</span>
+          <strong id="shopNextGoal">暂无</strong>
+        </article>
+        <article class="stat-ribbon glass-card">
+          <span>当前小组记录</span>
+          <strong id="shopHistoryCount">0 条记录</strong>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <div class="primary-column">
+          <section class="board-section glass-card">
+            <div class="section-heading">
+              <div>
+                <h2>奖励列表</h2>
+                <p>满足当前小组的果实数量后可以直接兑换，卡片右下也支持删除商品，删除仅保存在当前浏览器本地。</p>
+              </div>
+            </div>
+
+            <p class="action-feedback hidden" id="shopFeedback" role="status" aria-live="polite"></p>
+            <div class="shop-item-list" id="shopItemList"></div>
+          </section>
+
+          <section class="board-section glass-card">
+            <div class="section-heading compact">
+              <div>
+                <h2>兑换记录</h2>
+                <p>当前小组最近 20 条果实兑换记录</p>
+              </div>
+              <span class="muted" id="shopRedeemCount">0 次兑换</span>
+            </div>
+            <div class="mini-history" id="shopHistoryList"></div>
+          </section>
+        </div>
+
+        <aside class="side-column">
+          <section class="panel glass-card">
+            <div class="section-heading compact">
+              <h2>商品管理</h2>
+              <span class="muted" id="customShopCount">0 个</span>
+            </div>
+            <p class="settings-help">默认商品和自定义商品都可以在左侧奖励卡片里直接删除。</p>
+
+            <div class="form-grid">
+              <label>
+                <span>货物名称</span>
+                <input id="customShopName" type="text" placeholder="例如：班会特权卡">
+              </label>
+              <label>
+                <span>兑换果实</span>
+                <input id="customShopCost" type="number" min="1" step="1" placeholder="例如：6">
+              </label>
+              <label>
+                <span>货物说明</span>
+                <input id="customShopNote" type="text" placeholder="例如：可优先选择一次展示顺序">
+              </label>
+            </div>
+
+            <button class="secondary-button compact-button" id="addShopItemBtn" type="button">添加货物</button>
+
+            <div class="manage-list compact-manage-list" id="customShopList"></div>
+          </section>
+
+          <section class="panel glass-card">
+            <div class="section-heading compact">
+              <h2>商店建议</h2>
+              <span class="muted">优先可兑项</span>
+            </div>
+            <div class="info-stack" id="shopGuideList"></div>
+          </section>
+
+          <section class="panel glass-card">
+            <div class="section-heading compact">
+              <h2>果实动态</h2>
+              <span class="muted">采摘与兑换</span>
+            </div>
+            <div class="activity-list" id="shopActivityList"></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+  </div>
+  <div
+    aria-hidden="true"
+    style="position:fixed;right:16px;bottom:16px;z-index:90;pointer-events:none;max-width:min(320px,calc(100vw - 32px));padding:8px 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(15,23,42,.58);color:rgba(255,255,255,.78);font-size:12px;line-height:1.4;letter-spacing:.04em;text-align:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 22px rgba(15,23,42,.14);"
+  >
+    Made by eder, under the MIT open-source license.
+  </div>
+</body>
+</html>

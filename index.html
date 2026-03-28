@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🪴 班级积分农场</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="scripts/core.js"></script>
+  <script defer src="scripts/common.js"></script>
+  <script defer src="scripts/pages/home.js"></script>
+  <script defer src="scripts/pages/groups.js"></script>
+  <script defer src="scripts/pages/plants.js"></script>
+  <script defer src="scripts/pages/custom.js"></script>
+  <script defer src="scripts/pages/shop.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body data-theme="meadow" data-page="home">
+  <div class="page-orb orb-a"></div>
+  <div class="page-orb orb-b"></div>
+
+  <div class="app-shell">
+    <header class="site-header glass-card">
+      <div class="brand-block">
+        <p class="eyebrow">校园积分展示</p>
+        <h1>🪴 班级积分农场</h1>
+        <p class="header-note">学生成长、分组展示、植物图鉴和果实兑换统一保存在浏览器本地。</p>
+      </div>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link active" href="index.html">班级主页</a>
+        <a class="nav-link" href="group-farm.html">小组农场</a>
+        <a class="nav-link" href="plant-encyclopedia.html">植物图鉴</a>
+        <a class="nav-link" href="custom-cards.html">自定义卡</a>
+        <a class="nav-link" href="fruit-shop.html">果实商店</a>
+      </nav>
+
+      <div class="shared-summary">
+        <article class="summary-chip">
+          <div class="summary-head">
+            <span class="summary-emoji" aria-hidden="true">👥</span>
+            <span class="summary-label">学生总数</span>
+          </div>
+          <strong id="sharedStudentCount">0</strong>
+        </article>
+        <article class="summary-chip">
+          <div class="summary-head">
+            <span class="summary-emoji" aria-hidden="true">⭐</span>
+            <span class="summary-label">累计积分</span>
+          </div>
+          <strong id="sharedTotalPoints">0</strong>
+        </article>
+        <article class="summary-chip">
+          <div class="summary-head">
+            <span class="summary-emoji" aria-hidden="true">🍓</span>
+            <span class="summary-label">果实合计</span>
+          </div>
+          <strong id="sharedFruitBalance">0</strong>
+        </article>
+      </div>
+    </header>
+
+    <main class="page-layout">
+      <section class="page-hero hero-grid">
+        <article class="glass-card hero-copy">
+          <p class="eyebrow">班级农场主页</p>
+          <h2>一页管理学生播种、加减分与采摘</h2>
+          <p class="hero-text">
+            先选择学生，再统一播种和应用积分规则。成熟植物可以立即采摘，果实会同步进入商店余额。
+          </p>
+
+          <div class="hero-summary">
+            <article class="summary-card">
+              <span>已选学生</span>
+              <strong id="selectedCount">0</strong>
+            </article>
+            <article class="summary-card">
+              <span>班级总积分</span>
+              <strong id="classTotalPoints">0</strong>
+            </article>
+            <article class="summary-card">
+              <span>累计采摘</span>
+              <strong id="totalFruits">0</strong>
+            </article>
+          </div>
+        </article>
+
+        <div class="hero-tools">
+          <article class="glass-card tool-card">
+            <div class="section-heading compact">
+              <h2>快捷操作</h2>
+              <span class="muted">纯前端本地保存</span>
+            </div>
+            <div class="hero-action-grid">
+              <button class="primary-button" data-modal-target="seed" type="button">打开种子仓库</button>
+              <button class="secondary-button" data-modal-target="rules" type="button">查看积分规则</button>
+              <button class="ghost-button" data-modal-target="settings" type="button">系统设置</button>
+            </div>
+            <p class="action-feedback" id="actionFeedback" role="status" aria-live="polite">
+              准备就绪，先选择学生再操作。
+            </p>
+          </article>
+
+          <article class="glass-card tool-card">
+            <div class="section-heading compact">
+              <h2>选择模式</h2>
+              <span class="muted" id="selectionHint">当前为单选模式</span>
+            </div>
+            <div class="mode-switch">
+              <button class="mode-button" data-selection-mode="single" type="button">单选</button>
+              <button class="mode-button" data-selection-mode="multi" type="button">多选</button>
+            </div>
+            <p class="threshold-preview" id="thresholdPreview"></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="primary-column">
+          <section class="board-section glass-card">
+            <div class="section-heading">
+              <div>
+                <h2>学生农场</h2>
+                <p>点击学生卡片进行选择，再统一播种、加分、减分或单独采摘。</p>
+              </div>
+              <button id="clearSelectionBtn" class="text-button" type="button">清空选择</button>
+            </div>
+            <div class="student-grid" id="studentGrid"></div>
+          </section>
+        </div>
+
+        <aside class="side-column">
+          <section class="panel glass-card">
+            <div class="section-heading compact">
+              <h2>个人积分榜</h2>
+              <span class="muted">按总分排序</span>
+            </div>
+            <ol class="leaderboard-list" id="leaderboardList"></ol>
+          </section>
+
+          <section class="panel glass-card">
+            <div class="section-heading compact">
+              <h2>最近积分动态</h2>
+              <span class="muted">最新 12 条</span>
+            </div>
+            <div class="activity-list" id="activityList"></div>
+          </section>
+
+          <section class="panel glass-card">
+            <div class="section-heading compact">
+              <h2>成长门槛</h2>
+              <button class="text-button" data-modal-target="settings" type="button">修改</button>
+            </div>
+            <div class="growth-rule-summary" id="growthRuleSummary"></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-layer hidden" id="modalLayer" aria-hidden="true">
+    <section class="modal-shell hidden" data-modal="seed" role="dialog" aria-modal="true" aria-labelledby="seedModalTitle">
+      <header class="modal-header">
+        <div>
+          <p class="modal-eyebrow">种子仓库</p>
+          <h2 id="seedModalTitle">种子仓库</h2>
+        </div>
+        <button class="modal-close" data-close-modal type="button" aria-label="关闭">×</button>
+      </header>
+      <p class="modal-note" id="seedModalHint">请先选择学生，再为他们播种一种植物。</p>
+      <div class="plant-option-grid" id="seedOptionGrid"></div>
+    </section>
+
+    <section class="modal-shell hidden" data-modal="rules" role="dialog" aria-modal="true" aria-labelledby="ruleModalTitle">
+      <header class="modal-header">
+        <div>
+          <p class="modal-eyebrow">积分规则</p>
+          <h2 id="ruleModalTitle">积分规则</h2>
+        </div>
+        <button class="modal-close" data-close-modal type="button" aria-label="关闭">×</button>
+      </header>
+      <p class="modal-note" id="ruleModalHint">点击规则后，会对当前选中的学生批量加分或减分。</p>
+      <div class="rule-list" id="ruleList"></div>
+    </section>
+
+    <section class="modal-shell hidden" data-modal="settings" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+      <header class="modal-header">
+        <div>
+          <p class="modal-eyebrow">系统设置</p>
+          <h2 id="settingsModalTitle">系统设置</h2>
+        </div>
+        <button class="modal-close" data-close-modal type="button" aria-label="关闭">×</button>
+      </header>
+
+      <div class="settings-layout">
+        <section class="settings-card">
+          <h3>成长门槛</h3>
+          <div class="threshold-form">
+            <label>
+              <span>发芽</span>
+              <input id="thresholdSprout" type="number" min="1" step="1">
+            </label>
+            <label>
+              <span>开花</span>
+              <input id="thresholdBloom" type="number" min="1" step="1">
+            </label>
+            <label>
+              <span>结果</span>
+              <input id="thresholdFruit" type="number" min="1" step="1">
+            </label>
+            <label>
+              <span>成熟</span>
+              <input id="thresholdMature" type="number" min="1" step="1">
+            </label>
+          </div>
+          <p class="form-feedback hidden" id="thresholdError"></p>
+          <button class="primary-button compact-button" id="saveThresholdBtn" type="button">保存门槛</button>
+        </section>
+
+        <section class="settings-card">
+          <h3>主题色</h3>
+          <div class="theme-switcher" id="themeSwitcher"></div>
+        </section>
+
+        <section class="settings-card">
+          <h3>本地数据</h3>
+          <p class="settings-help">清空后会恢复默认学生、默认门槛和空白记录。</p>
+          <button class="ghost-button compact-button" id="resetDataBtn" type="button">清空本地数据</button>
+        </section>
+      </div>
+    </section>
+  </div>
+  <div
+    aria-hidden="true"
+    style="position:fixed;right:16px;bottom:16px;z-index:90;pointer-events:none;max-width:min(320px,calc(100vw - 32px));padding:8px 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(15,23,42,.58);color:rgba(255,255,255,.78);font-size:12px;line-height:1.4;letter-spacing:.04em;text-align:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 22px rgba(15,23,42,.14);"
+  >
+    Made by eder, under the MIT open-source license.
+  </div>
+</body>
+</html>

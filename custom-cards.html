@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧩 自定义卡</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="scripts/core.js"></script>
+  <script defer src="scripts/common.js"></script>
+  <script defer src="scripts/pages/home.js"></script>
+  <script defer src="scripts/pages/groups.js"></script>
+  <script defer src="scripts/pages/plants.js"></script>
+  <script defer src="scripts/pages/custom.js"></script>
+  <script defer src="scripts/pages/shop.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body data-theme="meadow" data-page="custom">
+  <div class="page-orb orb-a"></div>
+  <div class="page-orb orb-b"></div>
+
+  <div class="app-shell">
+    <header class="site-header glass-card">
+      <div class="brand-block">
+        <p class="eyebrow">独立页面</p>
+        <h1>🧩 自定义卡</h1>
+        <p class="header-note">新增学生卡、植物卡和小组卡，所有内容都会和其他页面共用同一份本地数据。</p>
+      </div>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="index.html">班级主页</a>
+        <a class="nav-link" href="group-farm.html">小组农场</a>
+        <a class="nav-link" href="plant-encyclopedia.html">植物图鉴</a>
+        <a class="nav-link active" href="custom-cards.html">自定义卡</a>
+        <a class="nav-link" href="fruit-shop.html">果实商店</a>
+      </nav>
+
+      <div class="shared-summary">
+        <article class="summary-chip">
+          <div class="summary-head">
+            <span class="summary-emoji" aria-hidden="true">👥</span>
+            <span class="summary-label">学生总数</span>
+          </div>
+          <strong id="sharedStudentCount">0</strong>
+        </article>
+        <article class="summary-chip">
+          <div class="summary-head">
+            <span class="summary-emoji" aria-hidden="true">⭐</span>
+            <span class="summary-label">累计积分</span>
+          </div>
+          <strong id="sharedTotalPoints">0</strong>
+        </article>
+        <article class="summary-chip">
+          <div class="summary-head">
+            <span class="summary-emoji" aria-hidden="true">🍓</span>
+            <span class="summary-label">果实合计</span>
+          </div>
+          <strong id="sharedFruitBalance">0</strong>
+        </article>
+      </div>
+    </header>
+
+    <main class="page-layout">
+      <section class="page-hero single-hero glass-card">
+        <div class="hero-copy">
+          <p class="eyebrow">卡片工坊</p>
+          <h2>单独维护学生、小组和植物扩展内容</h2>
+          <p class="hero-text">页面专门用于扩充卡片，不再把表单塞进首页，后续继续加字段也更容易维护。</p>
+        </div>
+
+        <div class="hero-summary compact-summary">
+          <article class="summary-card">
+            <span>自定义学生</span>
+            <strong id="customStudentCount">0 张</strong>
+          </article>
+          <article class="summary-card">
+            <span>自定义植物</span>
+            <strong id="customPlantCount">0 张</strong>
+          </article>
+          <article class="summary-card">
+            <span>自定义小组</span>
+            <strong id="customGroupCount">0 张</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="primary-column">
+          <section class="board-section glass-card">
+            <div class="section-heading">
+              <div>
+                <h2>添加卡片</h2>
+                <p>三个表单彼此独立，录入后会立即写入本地并同步到其他页面。</p>
+              </div>
+            </div>
+
+            <div class="custom-grid">
+              <article class="custom-card">
+                <h3>添加学生卡</h3>
+                <div class="form-grid two-cols">
+                  <label>
+                    <span>学生姓名</span>
+                    <input id="customStudentName" type="text" placeholder="例如：王小禾">
+                  </label>
+                  <label>
+                    <span>头像文字</span>
+                    <input id="customStudentAvatar" type="text" maxlength="2" placeholder="例如：王">
+                  </label>
+                  <label>
+                    <span>所属小组</span>
+                    <select id="customStudentGroup"></select>
+                  </label>
+                  <label>
+                    <span>初始植物</span>
+                    <select id="customStudentPlant"></select>
+                  </label>
+                </div>
+                <button class="primary-button compact-button" id="addStudentBtn" type="button">添加学生卡</button>
+              </article>
+
+              <article class="custom-card">
+                <h3>添加植物卡</h3>
+                <div class="form-grid two-cols">
+                  <label>
+                    <span>植物名称</span>
+                    <input id="customPlantName" type="text" placeholder="例如：蓝莓">
+                  </label>
+                  <label>
+                    <span>植物表情</span>
+                    <input id="customPlantEmoji" type="text" maxlength="2" placeholder="例如：🫐">
+                  </label>
+                  <label>
+                    <span>主色</span>
+                    <input id="customPlantColor" type="text" placeholder="#79b86b">
+                  </label>
+                  <label>
+                    <span>浅色</span>
+                    <input id="customPlantSoft" type="text" placeholder="#e6f4df">
+                  </label>
+                  <label class="full-row">
+                    <span>植物介绍</span>
+                    <input id="customPlantNote" type="text" placeholder="写一句这株植物的特点">
+                  </label>
+                </div>
+                <div class="emoji-picker-panel">
+                  <div class="section-heading compact">
+                    <h4>快捷 Emoji</h4>
+                    <span class="muted" id="emojiOptionCount">0 个</span>
+                  </div>
+                  <p class="settings-help">点一下就会自动填入上面的植物表情输入框。</p>
+                  <div class="emoji-picker" id="customPlantEmojiPicker"></div>
+                </div>
+                <button class="secondary-button compact-button" id="addPlantBtn" type="button">添加植物卡</button>
+              </article>
+
+              <article class="custom-card">
+                <h3>添加小组卡</h3>
+                <div class="form-grid two-cols">
+                  <label>
+                    <span>小组名称</span>
+                    <input id="customGroupName" type="text" placeholder="例如：晨光组">
+                  </label>
+                  <label>
+                    <span>徽章文字</span>
+                    <input id="customGroupBadge" type="text" maxlength="2" placeholder="例如：晨">
+                  </label>
+                  <label class="full-row">
+                    <span>绑定植物</span>
+                    <select id="customGroupPlant"></select>
+                  </label>
+                </div>
+                <button class="ghost-button compact-button" id="addGroupBtn" type="button">添加小组卡</button>
+              </article>
+            </div>
+
+            <p class="form-feedback hidden" id="customFeedback"></p>
+          </section>
+
+          <section class="board-section glass-card">
+            <div class="section-heading">
+              <div>
+                <h2>卡片管理</h2>
+                <p>学生和小组支持直接删除，小组删除后会把组员自动转入其他小组。</p>
+              </div>
+            </div>
+
+            <div class="collection-grid">
+              <section class="collection-panel">
+                <div class="section-heading compact">
+                  <h3>学生管理</h3>
+                  <span class="muted">默认与自定义都可删除</span>
+                </div>
+                <div class="manage-list" id="customStudentList"></div>
+              </section>
+
+              <section class="collection-panel">
+                <div class="section-heading compact">
+                  <h3>自定义植物</h3>
+                  <span class="muted">同步到图鉴</span>
+                </div>
+                <div class="info-stack" id="customPlantList"></div>
+              </section>
+
+              <section class="collection-panel">
+                <div class="section-heading compact">
+                  <h3>小组管理</h3>
+                  <span class="muted">删除时自动转组</span>
+                </div>
+                <div class="manage-list" id="customGroupList"></div>
+              </section>
+            </div>
+          </section>
+        </div>
+
+        <aside class="side-column">
+          <section class="panel glass-card">
+            <div class="section-heading compact">
+              <h2>使用提醒</h2>
+              <span class="muted">保持可读性</span>
+            </div>
+            <div class="tip-list">
+              <article class="tip-item">
+                <strong>学生卡</strong>
+                <p>先选好小组，再决定是否给这名学生一个初始植物。</p>
+              </article>
+              <article class="tip-item">
+                <strong>植物卡</strong>
+                <p>颜色建议使用 `#RRGGBB` 格式，这样展示更稳定。</p>
+              </article>
+              <article class="tip-item">
+                <strong>小组卡</strong>
+                <p>创建后就能在小组农场页自动看到新的成长卡片。</p>
+              </article>
+            </div>
+          </section>
+        </aside>
+      </section>
+    </main>
+  </div>
+  <div
+    aria-hidden="true"
+    style="position:fixed;right:16px;bottom:16px;z-index:90;pointer-events:none;max-width:min(320px,calc(100vw - 32px));padding:8px 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(15,23,42,.58);color:rgba(255,255,255,.78);font-size:12px;line-height:1.4;letter-spacing:.04em;text-align:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 22px rgba(15,23,42,.14);"
+  >
+    Made by eder, under the MIT open-source license.
+  </div>
+</body>
+</html>
